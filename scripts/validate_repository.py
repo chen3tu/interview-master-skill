@@ -102,6 +102,9 @@ def validate_runtime(root: Path) -> list[str]:
     sources = [entry]
     if references.is_dir() and not references.is_symlink():
         sources.extend(sorted(references.rglob("*.md")))
+    skills = root / 'skills'
+    if skills.is_dir() and not skills.is_symlink():
+        sources.extend(sorted(skills.rglob('SKILL.md')))
     errors: list[str] = []
     graph: dict[Path, set[Path]] = {}
     for source in sources:
@@ -121,7 +124,12 @@ def validate_runtime(root: Path) -> list[str]:
         edges: set[Path] = set()
         for base, target in targets:
             resolved = (base / target).resolve()
-            in_payload = resolved == entry or resolved.is_relative_to(references)
+            in_payload = (
+                resolved == entry
+                or resolved.is_relative_to(references)
+                or (resolved.is_relative_to(root / 'skills') and resolved.name == 'SKILL.md')
+                or (resolved.is_relative_to(root / 'tools') and resolved.suffix == '.py')
+            )
             if Path(target).is_absolute() or not in_payload:
                 errors.append(
                     f"{source.relative_to(root)} runtime link outside release payload: {target}"
@@ -168,6 +176,11 @@ def validate_repository(root: Path) -> list[str]:
     skill_path = root / "SKILL.md"
     if skill_path.is_file() and not skill_path.is_symlink():
         errors.extend(_frontmatter_errors(skill_path))
+
+    skills = root / 'skills'
+    if skills.is_dir() and not skills.is_symlink():
+        for module in sorted(skills.rglob('SKILL.md')):
+            errors.extend(f'{module.relative_to(root)}: {e}' for e in _frontmatter_errors(module))
 
     errors.extend(_markdown_errors(root))
     errors.extend(validate_runtime(root))

@@ -28,3 +28,5 @@ Use actual quotes and describe the scope. If an essential capability is unassess
 A user-requested hire/no-hire-style judgment is a simulated decision for the observed scope, not the employer's view or a probability.
 A valid counterexample can change the finding. Keep the correction visible.
 End with one or two high-value improvements, an improved answer and an exercise that addresses the diagnosed gap.
+
+Before a transfer retest, record the original observation ID, capability, one changed constraint and the criteria using the [retest worksheet](interview_retest_template.md). Present the fresh prompt and inputs. Mark an approach hint as `prompted` and a shown solution as `demonstrated`. After an unaided actual response, quote it separately and compare it with the original criterion. Keep the quality finding distinct from the assistance level. An independent attempt may still show weaknesses. While waiting for the candidate to respond, preserve the exact prompt, support level and unassessed status.

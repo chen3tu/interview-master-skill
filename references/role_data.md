@@ -17,6 +17,8 @@ Interview: "Conversion dropped—what would you examine first?" Start with instr
 
 Do not demand the candidate remember an exact p-value. Explain assumptions and distinguish statistical uncertainty from business relevance. Use [diagnosis sample](examples/data_diagnosis.md); [module standard](competency_module_standard.md) defines the teaching contract.
 
+Use the [complete experiment sheet](experiment_design.md) for worked experiment answers and reviews.
+
 ## Interview drills
 
 **A join doubles the dashboard's users.**

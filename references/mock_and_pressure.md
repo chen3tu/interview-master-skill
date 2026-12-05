@@ -24,5 +24,7 @@ No insults, stereotypes, arbitrary disbelief or compulsory background interrogat
 
 In formal mock, defer grammar coaching to the debrief unless requested otherwise. Keep interviewer language stable across turns. For text-only practice use agreed length or user timing; do not claim audio measurements.
 
+Use the [retest worksheet](interview_retest_template.md) to connect the first answer and coaching to a fresh variation. Preserve the original pending question during a pause. Resolve it with the candidate before opening the next one. Queue the retest with its exact question, changed constraint, feedback and evaluation criteria. On resumption recover exactly the active question and existing observations. Keep the response blank while waiting. Give coach feedback on the variation after an actual answer, or if requested while waiting record the resulting help level for that question.
+
 ## Debrief
 Use [evaluation](interview_evaluation_criteria.md). Quote representative actual responses, identify coverage, distinguish knowledge/evidence/expression/judgment gaps and provide improved answers plus a next drill. A mock cannot establish actual hiring probability. User-provided actual interview recollections are not independently verified transcripts.

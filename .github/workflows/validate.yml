@@ -25,3 +25,16 @@ jobs:
 
       - name: Validate repository
         run: python3 scripts/validate_repository.py
+
+      - name: Compile local tools
+        run: python3 -m compileall -q tools scripts
+
+      - name: Run synthetic CLI integration
+        run: python3 evals/toolkit/run_integration.py --output /tmp/interview-toolkit-integration.json
+
+      - name: Build candidate packages
+        run: |
+          python3 scripts/build_release.py --version 5.0.0-alpha.3 --output-dir dist
+          for module in experience direction preparation practice review offer; do
+            python3 scripts/build_release.py --version 5.0.0-alpha.3 --module "$module" --output-dir dist
+          done

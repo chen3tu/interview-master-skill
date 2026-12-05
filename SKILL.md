@@ -1,9 +1,24 @@
 ---
 name: interview-master
-description: Prepare for job interviews using a candidate's real experience and target role. Analyze JDs, build tailored answers and work samples, run adaptive mock interviews, debrief, and support salary or offer decisions. Supports multilingual coaching and interview answers, including Chinese and English (面试准备、岗位分析、模拟面试、面试复盘、谈薪).
+description: "Use when a candidate needs work-material inventory, project highlights, capability or career-direction exploration, target-role preparation, resume or project expression, mock practice, interview debrief, salary negotiation, offer comparison or an end-to-end interview workflow (资料整理、能力盘点、求职方向、面试准备、模拟面试、复盘、谈薪)."
 ---
 
-# Interview Master
+# Interview Toolkit — Interview Master
+
+## Standalone tasks and workflow
+
+Keep this compatible interview-master entrypoint. Select one task when requested; use the [workflow](references/toolkit_workflow.md) to connect tasks, hand off evidence and resume progress. Do not load every module or force a first-time questionnaire.
+
+| Requested outcome | Task entry |
+|---|---|
+| Work-document/project/capability inventory, with or without a target | [Experience](skills/interview-experience/SKILL.md) |
+| Explore directions or assess a transition | [Direction](skills/interview-direction/SKILL.md) |
+| Complete target-role preparation | [Preparation](skills/interview-preparation/SKILL.md) |
+| Specialist drill or adaptive mock | [Practice](skills/interview-practice/SKILL.md) |
+| Actual interview debrief and next round | [Review](skills/interview-review/SKILL.md) |
+| Salary or offer decision | [Offer](skills/interview-offer/SKILL.md) |
+
+Use the [shared state contract](references/toolkit_state.md). Optional local tools support material extraction and declared state; Python is not required to use the Skill. A generated document is not practice, and a completed workflow stage is not a competency judgment.
 
 Help the candidate produce useful preparation and develop the capabilities the target job needs. Keep historical experience, teaching examples, and observed performance separate. Instructions are written in English; user-facing language follows the candidate, not this file.
 
@@ -35,6 +50,10 @@ Read [session modes](references/session_modes.md) for mode selection and transit
 7. Distinguish materials delivered, practice actually completed, and capabilities actually observed. Do not predict hiring probability from a simulated score.
 
 Keep fact bookkeeping out of natural spoken answers. Communicate uncertainty where it affects decisions; do not bury every sentence in tags.
+
+When delivering historical résumé or project answers, give usable wording first and attach the [claim audit](references/claim_audit.md) separately. Use reviewed status for the exact supported version. Scope the evidence work to the requested task and keep uncertainty actionable.
+
+A proposed or reviewed A/B experiment requires the complete [experiment design](references/experiment_design.md) in the first worked answer, including measurable guardrails and a rollout decision. An overseas securities growth JD uses the [securities domain guide](references/role_securities_growth.md). A formal mock still waits for the actual answer before showing a solution.
 
 ## Route by task
 

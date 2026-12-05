@@ -7,7 +7,7 @@
 - [ ] 已运行 `python3 -m unittest discover -s tests -v`
 - [ ] 已运行 `python3 scripts/validate_repository.py`
 - [ ] 已检查新增或修改的 reference 路径
-- [ ] 涉及行为变化时，已在 Claude 中完成最小对话验证
+- [ ] 涉及行为变化时，已记录实测宿主、包版本、场景和结果，或注明尚未实测
 
 ## 提交前检查
 

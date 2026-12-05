@@ -6,8 +6,10 @@ Select from JD responsibilities, not a title alone. Load the relevant module plu
 |---|---|---|---|
 | Product | [Product](role_product_manager.md) | [Product decision](examples/product_decision.md) | Discovery, prioritization, delivery, validation |
 | Operations/growth | [Operations](role_product_operations.md) | [Growth operation](examples/operations_growth.md) | Segmentation, channels, execution, attribution |
+| Overseas securities growth | [Securities growth](role_securities_growth.md) | [First-funding experiment](examples/securities_growth.md) | Onboarding, ledger funding, guardrails, growth tooling and policy iteration |
 | Data analysis | [Data](role_data.md) | [Diagnosis](examples/data_diagnosis.md) | Metrics, quality, SQL reasoning, experiments |
 | Engineering | [Technical router](role_technical.md) | Select subdirection | Job-specific technical work |
+| Backend data migration and reliability | [Backend](role_backend.md) | [Source-based migration exercise](examples/backend_migration.md) | Trace and verify stale writes, replay, deletion and cutover decisions |
 | AI product | [AI product](role_ai_product.md) | [AI workflow](examples/ai_workflow.md) | Task choice, evaluation, fallback, rollout |
 | Management | [Management](role_management.md) | [Management decision](examples/management_decision.md) | People, goals, resources, organizational tradeoffs |
 
