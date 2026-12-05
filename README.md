@@ -2,11 +2,11 @@
 
 从工作资料里找到有证据的项目亮点，把经历讲清楚，再用真实作答练习面试。可以用 `interview-master` 串起整个流程，也可以单独使用六个 Skill 中的任意一个。
 
-[English](README.en.md) · [v5 预发布下载](https://github.com/chen3tu/interview-master-skill/releases/tag/v5.0.0-alpha.3) · [使用场景与提示词](#使用场景与提示词) · [使用指南](docs/toolkit-usage.md) · [v4 下载](https://github.com/chen3tu/interview-master-skill/releases/tag/v4.0.0-rc.2)
+[English](README.en.md) · [下载 v5 正式版](https://github.com/chen3tu/interview-master-skill/releases/tag/v5.0.0) · [使用场景与提示词](#使用场景与提示词) · [使用指南](docs/toolkit-usage.md) · [v4 下载](https://github.com/chen3tu/interview-master-skill/releases/tag/v4.0.0-rc.2)
 
 ## 快速开始
 
-1. 在 [v5.0.0-alpha.3](https://github.com/chen3tu/interview-master-skill/releases/tag/v5.0.0-alpha.3) 下载完整包 `interview-master-v5.0.0-alpha.3.zip`，或按下表选一个独立包。已安装 v4 时，先阅读[迁移和回退说明](docs/migration-v5.md)。
+1. 在 [v5.0.0](https://github.com/chen3tu/interview-master-skill/releases/tag/v5.0.0) 下载完整包 `interview-master-v5.0.0.zip`，或按下表选一个独立包。已安装 v4 时，先阅读[迁移和回退说明](docs/migration-v5.md)。
 2. **Codex** 在面试准备项目的 `.agents/skills/` 解压所选 ZIP，保留整个目录。完整包的入口是 `.agents/skills/interview-master/SKILL.md`。从该项目开新会话，选择项目版 Skill。
 3. 输入一个请求。没有 JD 也可以从资料出发。
 
@@ -57,6 +57,6 @@
 
 ## 版本、验证与反馈
 
-`v5.0.0-alpha.3` 是预发布。验收覆盖 69 项单测、6 项合成 CLI 检查、13 个 v5 Codex 场景和 3 个 v4 同题对照。WorkBuddy 和 Claude 的客户端运行、真实岗位检索质量及真实作答效果仍需各自验证。工作资料仅在用户指定的范围内读取，模型或宿主如何处理数据取决于其配置。请将个人材料留在自己的面试工作区。 [逐项验收](evals/toolkit/iteration-acceptance.md) · [变更记录](CHANGELOG.md)
+`v5.0.0` 的七个安装包与 alpha.3 验收包内容逐字节一致。验收覆盖 69 项单测、6 项合成 CLI 检查、13 个 v5 Codex 场景和 3 个 v4 同题对照。WorkBuddy 和 Claude 的客户端运行、真实岗位检索质量及真实作答效果仍需各自验证。工作资料仅在用户指定的范围内读取，模型或宿主如何处理数据取决于其配置。请将个人材料留在自己的面试工作区。 [逐项验收](evals/toolkit/iteration-acceptance.md) · [变更记录](CHANGELOG.md)
 
 [反馈问题或建议](https://github.com/chen3tu/interview-master-skill/issues/new/choose) · [贡献指南](CONTRIBUTING.md) · [发布流程](RELEASING.md) · [安全与隐私](SECURITY.md) · [MIT 许可证](LICENSE)

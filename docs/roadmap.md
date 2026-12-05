@@ -1,6 +1,6 @@
 # Roadmap
 
-The v5 prerelease adds independent tasks and an evidence-sharing workflow. See the [construction plan](toolkit-roadmap.md), [implementation plan](superpowers/plans/2026-11-06-interview-toolkit-upgrade.md) and [alpha.3 acceptance checks](../evals/toolkit/iteration-acceptance.md). P0 implementation does not establish P1 user or model effectiveness.
+The v5 release adds independent tasks and an evidence-sharing workflow. See the [construction plan](toolkit-roadmap.md), [implementation plan](superpowers/plans/2026-11-06-interview-toolkit-upgrade.md) and [alpha.3 acceptance checks](../evals/toolkit/iteration-acceptance.md). P0 implementation does not establish P1 user or model effectiveness.
 
 v4 candidate implements preparation modes, evidence boundaries, role work samples, adaptive simulation and multilingual preferences. Completion/validation is tracked separately; planned work is not a claim of release.
 

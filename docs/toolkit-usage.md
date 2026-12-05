@@ -1,6 +1,6 @@
 # Interview Toolkit v5 使用说明
 
-本指南适用于预发布版 **5.0.0-alpha.3**。统一入口继续叫 `interview-master`，旧的完整准备、冲刺、教练、模拟、多语言和岗位模块继续可用。
+本指南适用于 **5.0.0**。统一入口继续叫 `interview-master`，旧的完整准备、冲刺、教练、模拟、多语言和岗位模块继续可用。
 
 ## 选择入口
 
@@ -87,11 +87,11 @@ python3 /path/to/interview-master/tools/interview_toolkit.py stage \
 ## 本地构建和安装
 
 ```sh
-python3 scripts/build_release.py --version 5.0.0-alpha.3 --output-dir dist
-python3 scripts/build_release.py --version 5.0.0-alpha.3 --module experience --output-dir dist
+python3 scripts/build_release.py --version 5.0.0 --output-dir dist
+python3 scripts/build_release.py --version 5.0.0 --module experience --output-dir dist
 ```
 
-模块参数可选 `experience`、`direction`、`preparation`、`practice`、`review`、`offer`。完整 ZIP 根目录是 `interview-master/`，独立包根目录是对应的 `interview-名称/`。将选定 ZIP 解压到项目 `.agents/skills/` 或按宿主导入方式安装；有同名目录时先按[迁移说明](migration-v5.md)备份。也可以从 [GitHub Releases](https://github.com/chen3tu/interview-master-skill/releases/tag/v5.0.0-alpha.3) 下载并校验附件。
+模块参数可选 `experience`、`direction`、`preparation`、`practice`、`review`、`offer`。完整 ZIP 根目录是 `interview-master/`，独立包根目录是对应的 `interview-名称/`。将选定 ZIP 解压到项目 `.agents/skills/` 或按宿主导入方式安装；有同名目录时先按[迁移说明](migration-v5.md)备份。也可以从 [GitHub Releases](https://github.com/chen3tu/interview-master-skill/releases/tag/v5.0.0) 下载并校验附件。
 
 ```mermaid
 flowchart LR

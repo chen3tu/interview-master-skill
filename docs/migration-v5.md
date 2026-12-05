@@ -1,6 +1,6 @@
 # v5 候选版迁移与回退
 
-v5 保留 `interview-master` 名称。完整准备、四种模式、多语言、岗位样本、暂停续接、复盘和谈薪沿用 v4 规则，新增六个独立入口和共享工作区。请从 [v5.0.0-alpha.3 预发布](https://github.com/chen3tu/interview-master-skill/releases/tag/v5.0.0-alpha.3) 手动下载所需安装包。
+v5 保留 `interview-master` 名称。完整准备、四种模式、多语言、岗位样本、暂停续接、复盘和谈薪沿用 v4 规则，新增六个独立入口和共享工作区。请从 [v5.0.0 正式版](https://github.com/chen3tu/interview-master-skill/releases/tag/v5.0.0) 手动下载所需安装包。
 
 1. 备份当前安装的整个 `interview-master/` 文件夹，记下版本和宿主。已有资料、用户修改、已投递简历移到安装目录之外；不要把技能升级当作简历升级。
 2. 在另一个测试项目解压候选完整 ZIP，确认 `SKILL.md`、`references/`、`skills/` 和可选 `tools/` 齐全。独立包只需要自己的根目录，不要直接复制源码中的子 Skill 文件。

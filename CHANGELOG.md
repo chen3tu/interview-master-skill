@@ -1,5 +1,11 @@
 # Changelog
 
+## v5.0.0 (2026-12-05)
+
+- Publish the v5 workflow and six standalone Skills for experience, direction, preparation, practice, review, and offers.
+- Add copyable prompts for all six Skills and two end-to-end workflows to both READMEs.
+- The seven release ZIPs match the tested alpha.3 ZIPs byte for byte. See the [acceptance report](evals/toolkit/iteration-acceptance.md) for Codex coverage and verification limits.
+
 ## v5.0.0-alpha.3 — prerelease
 
 - Audit consequential historical claims against source positions and the exact text version. Keep unaudited legacy history available for review.

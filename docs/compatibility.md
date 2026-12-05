@@ -2,14 +2,14 @@
 
 Interview Master 使用 Agent Skills 目录格式。v5 完整包包含入口、参考资料、子 Skill 及可选的 Python 3.10+ 本地资料与状态工具。独立 ZIP 各自携带所需的参考资料和工具。
 
-| 宿主 | v5.0.0-alpha.3 验证 |
+| 宿主 | v5.0.0 验证 |
 |---|---|
 | Codex CLI | 从候选 ZIP 在项目级安装，完成 13 个合成场景 |
 | Codex 桌面技能选择器 | 本轮未单独操作验证 |
 | WorkBuddy、Claude | 提供导入说明，v5 客户端未实跑 |
 | 其他 Agent | 依赖宿主的 Skills 发现、相对引用和工具能力 |
 
-[v5 实测记录](../evals/toolkit/iteration-acceptance.md) · [v4 历史验收](../evals/reports/codex-acceptance.md)
+v5.0.0 安装包与实测的 alpha.3 安装包逐字节一致。[v5 实测记录](../evals/toolkit/iteration-acceptance.md) · [v4 历史验收](../evals/reports/codex-acceptance.md)
 
 ## 完整包布局
 

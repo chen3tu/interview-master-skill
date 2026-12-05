@@ -2,11 +2,11 @@
 
 Find evidence-backed highlights in your work, tell a clear project story, and rehearse with your own answers. Use `interview-master` to connect the workflow or install any of the six skills for one task.
 
-[简体中文](README.md) · [v5 prerelease downloads](https://github.com/chen3tu/interview-master-skill/releases/tag/v5.0.0-alpha.3) · [Use cases and prompts](#use-cases-and-prompts) · [Toolkit guide](docs/toolkit-usage.md) · [v4 downloads](https://github.com/chen3tu/interview-master-skill/releases/tag/v4.0.0-rc.2)
+[简体中文](README.md) · [Download v5](https://github.com/chen3tu/interview-master-skill/releases/tag/v5.0.0) · [Use cases and prompts](#use-cases-and-prompts) · [Toolkit guide](docs/toolkit-usage.md) · [v4 downloads](https://github.com/chen3tu/interview-master-skill/releases/tag/v4.0.0-rc.2)
 
 ## Quick start
 
-1. Download `interview-master-v5.0.0-alpha.3.zip` from the [v5.0.0-alpha.3 release](https://github.com/chen3tu/interview-master-skill/releases/tag/v5.0.0-alpha.3) or choose a standalone package below. If upgrading from v4, see [migration and rollback](docs/migration-v5.md).
+1. Download `interview-master-v5.0.0.zip` from the [v5.0.0 release](https://github.com/chen3tu/interview-master-skill/releases/tag/v5.0.0) or choose a standalone package below. If upgrading from v4, see [migration and rollback](docs/migration-v5.md).
 2. **Codex** users can extract the ZIP into the interview project's `.agents/skills/` directory. Keep the full folder. The combined entry is `.agents/skills/interview-master/SKILL.md`. Start a new conversation in that project and select the project skill.
 3. Ask for the task you need. A job description is optional when starting from work materials.
 
@@ -57,6 +57,6 @@ Copy a prompt below and replace the documents, roles, or terms with your own.
 
 ## Release status and feedback
 
-`v5.0.0-alpha.3` is a prerelease. Validation included 69 unit tests, six synthetic CLI checks, 13 v5 Codex scenarios, and three v4 comparisons. Client behavior in WorkBuddy and Claude, live job research, and outcomes from real candidate answers require separate verification. The toolkit reads user-specified inputs. Data handling depends on your host configuration. Keep personal materials in your own interview workspace. [Acceptance report](evals/toolkit/iteration-acceptance.md) · [Changelog](CHANGELOG.md)
+All seven `v5.0.0` install archives are byte-identical to the tested alpha.3 archives. Validation included 69 unit tests, six synthetic CLI checks, 13 v5 Codex scenarios, and three v4 comparisons. Client behavior in WorkBuddy and Claude, live job research, and outcomes from real candidate answers require separate verification. The toolkit reads user-specified inputs. Data handling depends on your host configuration. Keep personal materials in your own interview workspace. [Acceptance report](evals/toolkit/iteration-acceptance.md) · [Changelog](CHANGELOG.md)
 
 [Report a problem or suggest a feature](https://github.com/chen3tu/interview-master-skill/issues/new/choose) · [Contribute](CONTRIBUTING.md) · [Releasing](RELEASING.md) · [Security and privacy](SECURITY.md) · [MIT license](LICENSE)
