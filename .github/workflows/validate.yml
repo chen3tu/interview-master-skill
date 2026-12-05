@@ -32,9 +32,9 @@ jobs:
       - name: Run synthetic CLI integration
         run: python3 evals/toolkit/run_integration.py --output /tmp/interview-toolkit-integration.json
 
-      - name: Build candidate packages
+      - name: Build release packages
         run: |
-          python3 scripts/build_release.py --version 5.0.0-alpha.3 --output-dir dist
+          python3 scripts/build_release.py --version 5.0.0 --output-dir dist
           for module in experience direction preparation practice review offer; do
-            python3 scripts/build_release.py --version 5.0.0-alpha.3 --module "$module" --output-dir dist
+            python3 scripts/build_release.py --version 5.0.0 --module "$module" --output-dir dist
           done
