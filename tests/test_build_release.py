@@ -76,6 +76,46 @@ class BuildReleaseTests(unittest.TestCase):
         ):
             build_release(self.root, "3.0.0", self.root / "dist")
 
+    def add_toolkit(self):
+        module = self.root / 'skills' / 'interview-experience'
+        module.mkdir(parents=True)
+        (module / 'SKILL.md').write_text('---\nname: interview-experience\ndescription: Inventory materials\n---\n\n[Guide](../../references/guide.md)\n')
+        with (self.root / 'SKILL.md').open('a') as handle:
+            handle.write('\n[Experience](skills/interview-experience/SKILL.md)\n')
+        tools = self.root / 'tools' / 'toolkit'
+        tools.mkdir(parents=True)
+        (tools.parent / 'interview_toolkit.py').write_text('print("toolkit")\n')
+        (tools / '__init__.py').write_text('')
+        (tools / 'materials.py').write_text('"""Material reader."""\n')
+        (tools / 'private.json').write_text('private')
+        with (self.root / 'references' / 'guide.md').open('a') as handle:
+            handle.write('[Tool](../tools/interview_toolkit.py)\n')
+
+    def test_full_toolkit_bundles_entries_and_only_python_helpers(self):
+        self.add_toolkit()
+        archive = build_release(self.root, '5.0.0-alpha.1', self.root / 'dist')
+        with zipfile.ZipFile(archive) as bundle:
+            self.assertIn('interview-master/skills/interview-experience/SKILL.md', bundle.namelist())
+            self.assertIn('interview-master/tools/toolkit/materials.py', bundle.namelist())
+            self.assertFalse(any('private.json' in p for p in bundle.namelist()))
+
+    def test_standalone_module_rewrites_entry_and_closes_references(self):
+        self.add_toolkit()
+        archive = build_release(self.root, '5.0.0-alpha.1', self.root / 'dist', module='experience')
+        with zipfile.ZipFile(archive) as bundle:
+            entry = bundle.read('interview-experience/SKILL.md').decode()
+            self.assertIn('(references/guide.md)', entry)
+            self.assertNotIn('../../references', entry)
+            self.assertIn('interview-experience/tools/toolkit/materials.py', bundle.namelist())
+            self.assertEqual(sum(p.endswith('/SKILL.md') for p in bundle.namelist()), 1)
+            self.assertNotIn('interview-experience/references/nested/example.txt', bundle.namelist())
+
+    def test_module_missing_and_version_path_traversal_are_rejected(self):
+        with self.assertRaises(ValueError):
+            build_release(self.root, '5.0.0', self.root / 'dist', module='missing')
+        with self.assertRaises(ValueError):
+            build_release(self.root, '../../outside', self.root / 'dist')
+
 
 if __name__ == "__main__":
     unittest.main()

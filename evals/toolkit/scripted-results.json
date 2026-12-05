@@ -1,0 +1,32 @@
+{
+  "kind": "scripted_integration",
+  "synthetic_only": true,
+  "model_invoked": false,
+  "checks": [
+    "DOCX/XLSX parsed with source locators, formula and stored cache; no JD required",
+    "Unknown causal attribution rejected in completed historical answer",
+    "Target switching reuses facts while preserving previous scoped artifact",
+    "Assisted replay not counted as independent competence; actual response remains pending",
+    "Source correction survives reload, marks dependent fact and answer for review"
+  ],
+  "counts": {
+    "sources": 2,
+    "projects": 1,
+    "facts": 3,
+    "capabilities": 1,
+    "targets": 2,
+    "artifacts": 1,
+    "observations": 1
+  },
+  "stale_artifacts": [
+    "A1"
+  ],
+  "next_action": {
+    "stage": "practice",
+    "status": "waiting_for_user",
+    "done": false,
+    "needs_user": true,
+    "instruction": "Ask one relevant question and wait; do not generate a candidate response."
+  },
+  "limits": "Checks declared metadata and arithmetic, not semantic truth or actual candidate performance."
+}

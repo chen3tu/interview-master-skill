@@ -1,19 +1,24 @@
 # 多 Agent 安装与兼容性
 
-Interview Master 是一个宿主无关的 Agent Skill。运行包只有 `SKILL.md` 和相对引用的 `references/`，没有 Claude 专用 API、固定 MCP 名称、运行时 Python 依赖或模型供应商绑定。
+Interview Master 使用 Agent Skills 目录格式。v5 完整包包含入口、参考资料、子 Skill 及可选的 Python 3.10+ 本地资料与状态工具。独立 ZIP 各自携带所需的参考资料和工具。
 
-“支持同一格式”与“在某宿主实际验收通过”分开记录。当前验收版本为 **4.0.0-rc.2**；结果见 [Codex 验收报告](../evals/reports/codex-acceptance.md)。
+| 宿主 | v5.0.0-alpha.3 验证 |
+|---|---|
+| Codex CLI | 从候选 ZIP 在项目级安装，完成 13 个合成场景 |
+| Codex 桌面技能选择器 | 本轮未单独操作验证 |
+| WorkBuddy、Claude | 提供导入说明，v5 客户端未实跑 |
+| 其他 Agent | 依赖宿主的 Skills 发现、相对引用和工具能力 |
 
-## 一份运行包
+[v5 实测记录](../evals/toolkit/iteration-acceptance.md) · [v4 历史验收](../evals/reports/codex-acceptance.md)
+
+## 完整包布局
 
 ```text
 interview-master/
 ├── SKILL.md
-└── references/
-    ├── language_and_locale.md
-    ├── session_modes.md
-    ├── role_catalog.md
-    └── …专业模块与完整工作样本
+├── references/
+├── skills/
+└── tools/
 ```
 
 运行格式遵循 [Agent Skills 规范](https://agentskills.io/specification)。请保留整个文件夹；只粘贴入口会丢失方法、案例及事实规则。支持读取这种目录的 Agent 可复用同一包，但安装路径和触发入口由各宿主决定。
@@ -33,7 +38,7 @@ your-interview-workspace/.agents/skills/interview-master/SKILL.md
 以下是我的JD和经历，请先给完整准备初稿，再集中核对事实。
 ```
 
-也可通过技能选择器选中项目版本。全局与项目存在同名技能时，明确选中项目路径，避免误用旧版。安装后未出现时开启新会话或重启。当前本机的实际加载路径与命令已记录在验收报告中；CLI项目安装与10项有限检查通过，桌面技能选择器未测试。
+也可通过技能选择器选中项目版本。全局与项目存在同名技能时，明确选中项目路径，避免误用旧版。安装后未出现时开启新会话或重启。v5 的项目级运行记录见验收报告。单独调用任务时，可以安装相应独立 ZIP。
 
 用户级目录按 [Codex 官方说明](https://developers.openai.com/codex/skills) 为 `~/.agents/skills`；已有旧安装路径无需为本次验收迁移。不要将候选人的履历或会话存入 Skill 目录。
 

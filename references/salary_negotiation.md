@@ -23,6 +23,10 @@ A low offer: acknowledge interest, explain the specific gap and propose one or t
 An expiry: ask for a realistic extension with a truthful reason; do not manufacture leverage.
 A refusal: compare the actual package to the user's priorities and alternatives, then choose accept, continue or decline.
 
+## Practice one objection
+
+Start from the [multi-year comparison](offer_scenario_template.md) or terms the user supplied. In simulation give one credible recruiter objection and stop for the user's answer. After they reply, use their actual words to assess the compensation basis, whether their number follows from the stated priority, and whether the proposed trade is specific and feasible. Offer a short revised response and a fallback tied to the private decision boundary. For a noninteractive request, label the recruiter line and coach example as teaching material. The [worked objection round](examples/offer_multiyear_negotiation.md) shows a fixed-pay ceiling and a quantified recurring-cash alternative.
+
 ## Deliverable
 Comparison of known components → unknown contractual/market facts → target and rationale → primary script and fallback → decision boundary.
 Do not send negotiation messages without explicit instruction. Translate scripts naturally without changing amounts or strengthening claims.

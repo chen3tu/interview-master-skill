@@ -15,3 +15,15 @@
 ## 验收后的公开展示更新
 
 维护者于2026-10-20明确验收通过并授权推送。首页增加固定版本ZIP入口、避免覆盖已有安装的Codex命令、可展开的真实产物预览、许可证与main分支实际CI徽章。GitHub About与Topics同步体现Codex、WorkBuddy、Claude和多语言面试，不保留Claude专属定位。CI徽章只反映仓库自动检查，真实行为证据仍链接独立报告。版本维持rc.2，不将有限宿主验收包装为跨平台全面稳定认证。
+
+## v5 工具箱首页与维护流程
+
+2026-12-05 复核参考项目，把用户操作留在首页，把发布和维护细节放到对应文档。
+
+| 参考 | 应用到本项目 |
+|---|---|
+| [Superpowers](https://github.com/obra/superpowers#how-it-works) | 先解释完整用法，再给可复制的首次请求，宿主差异放进兼容性页 |
+| [Anthropic Skills](https://github.com/anthropics/skills#about-this-repository) | 明确入口和模块目录，让用户按任务直接找到一个 Skill |
+| [shadcn/ui](https://github.com/shadcn-ui/ui/blob/main/RELEASING.md) | 把构建、校验、发布后复核写成独立的维护流程 |
+
+中英文首页围绕相同任务和产物，供用户从个人材料或目标岗位开始。Issue 表单要求记录版本、宿主与安装方式，PR 说明按实际运行结果记录宿主证据。

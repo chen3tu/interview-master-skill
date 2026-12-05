@@ -12,6 +12,8 @@ body:
     attributes:
       label: 受影响的阶段
       options:
+        - 工作资料盘点与证据
+        - 方向探索
         - 岗位分析与公司调研
         - 简历优化
         - 问题准备与答案稿
@@ -59,7 +61,7 @@ body:
     id: environment
     attributes:
       label: 使用环境
-      description: 例如 Claude Web、Claude Desktop、Claude Code 或 API。
+      description: 请提供宿主和版本、Skill 包版本、完整包或独立 Skill，以及安装方式。
     validations:
       required: true
 

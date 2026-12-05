@@ -1,5 +1,30 @@
 # Changelog
 
+## v5.0.0-alpha.3 — prerelease
+
+- Audit consequential historical claims against source positions and the exact text version. Keep unaudited legacy history available for review.
+- Group sources by project, register renamed revisions explicitly, and preview affected records without overwriting candidate artifacts.
+- Add aligned A/B enrollment, sample and rollout decisions, a source-linked backend exercise, role-specific project narratives, and research cards.
+- Add timestamped long-interview debriefs, resumable independent retests, three preparation views, evidence-based direction choices, and multi-year offer comparisons with negotiation practice.
+- Freeze a synthetic host regression suite covering standalone and full workflow entry points.
+
+## v5.0.0-alpha.2 (2026-11-26) — local candidate
+
+- Require complete A/B designs in worked answers, including aligned baselines, enrollment and maturity, measurable guardrails, economics and a rollout decision.
+- Add a securities growth role guide and a worked onboarding, funding and platform sample.
+- Add changed-constraint retests after coaching. Preserve an exact pending question and read-only correction context across sessions.
+- Clarify evidence wording for observational differences, career-direction trial tasks and first-year versus recurring compensation decisions.
+
+## v5.0.0-alpha.1 (2026-11-06) — local candidate, unreleased
+
+- Kept the interview-master entry and v4 modes, languages, role samples, pause/resume and offer guidance.
+- Added six independent task entries and a shared workflow for experience inventory, direction, preparation, practice, review and offers.
+- Added work-document provenance, contribution/metric boundaries, capability evidence and project-expression guidance, without requiring a target JD for inventory.
+- Added optional Python standard-library DOCX/XLSX/CSV/text extraction, declared metric checks, versioned records, scoped target outputs and resumable stage tracking.
+- Source/fact/target corrections flag affected records or outputs; actual independent observations remain separate from demonstrations.
+- Added deterministic full/standalone ZIP builds, package dependency checks, synthetic integration and migration/usage documents.
+- Structural/script validation is separate from new model-behavior validation. See the candidate report; no remote publication or global installation occurred.
+
 ## v4.0.0-rc.2 (2026-10-20) — maintainer-accepted prerelease
 
 - Clarified host-neutral Agent Skills packaging and reference resolution across Codex, WorkBuddy and Claude.

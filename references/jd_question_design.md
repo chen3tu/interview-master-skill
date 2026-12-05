@@ -13,6 +13,8 @@ Prioritize explicit essential responsibilities, candidate claims likely to requi
 
 Use [research](company_research_guide.md) for facts that change preparation. A broad company report is optional, not the price of getting an answer.
 
+In the role research card, keep one row per essential JD outcome, with source wording, daily task, a supported story or evidence gap, a QID with question type and a priority action. Preserve the JD version and mark role-task inferences. When coverage is sparse, give task hypotheses with their basis, flag the missing JD rows and turn consequential unknowns into recruiter questions. Compare against the [three worked source scenarios](examples/preparation_research.md).
+
 ## 3. Question card
 
 For each important question record:
@@ -23,6 +25,8 @@ For each important question record:
 - story choice, relevant fact IDs and contribution boundaries;
 - requested answer format; spoken answer and deeper teaching when requested;
 - follow-ups: vague → specific action; strong → tradeoff/new constraint; inconsistent → clarify evidence.
+
+For a priority project claim, map the question to a specific sentence, bullet or prior reply and give a three-layer chain for ownership, tradeoff and result boundary. See [project expression](project_expression.md).
 
 A question may intentionally cover a JD requirement absent from the résumé. Do not require all questions to mention résumé keywords. Never invent an interviewer's actual question or company rubric.
 

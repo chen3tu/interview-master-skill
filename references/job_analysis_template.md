@@ -15,7 +15,7 @@ Silence is not permission. A posting that omits a requirement has not waived it;
 
 Report the gate as one line before anything else, so it is checkable:
 - `Gate: pass` - every check clear, and the posting states what was checked.
-- `Gate: pass with unverified: <items>` - nothing blocks, but the posting is silent on those items.
+- `Gate: pass with unverified: <items>` - no evidenced blocker, but the posting or the candidate materials leave essential checks open. List what is unknown and which side is silent. With only a JD, this permits preparation, not a candidate eligibility verdict.
 - `Gate: flag - <which check, quoted wording>` - proceed, with the finding visible.
 - `Gate: hard stop - <which check, quoted wording>` - do not produce a complete packet unless asked.
 

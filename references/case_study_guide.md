@@ -7,6 +7,7 @@ Specify goal, inputs, constraints, expected artifact and evaluation dimensions. 
 
 ## Choose learning or assessment
 In learning mode, provide a complete worked solution when requested, explain why each step is needed, then change a constraint for practice.
+If the solution proposes A/B, include the [complete experiment sheet](experiment_design.md) in the worked answer. A list of metric names alone cannot support a rollout decision.
 In mock/assessment, provide the task and inputs only. Let the candidate work, probe decisions, and show a reference solution afterward or on pause. Do not make "try first" compulsory when the user asks to be taught.
 
 ## Review the artifact

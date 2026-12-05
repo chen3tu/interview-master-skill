@@ -3,8 +3,9 @@
 Use the user's priorities, not a universal weighted score. Separate facts, preferences and unknowns.
 
 ## Comparable table
-Recurring guaranteed cash; variable target and conditions; one-time cash; equity instrument, vesting and uncertainty; role scope; manager/team evidence; location/time demands; development; stability and constraints.
-Normalize periods only when supported. Keep currencies separate unless an explicit dated exchange-rate assumption is supplied or researched. Do not equate illiquid equity face value to guaranteed cash.
+Use the [multi-year worksheet](offer_scenario_template.md) for recurring guaranteed cash, variable targets and conditions, one-time payments, equity instrument and vesting, location and currency. Add role scope, manager/team evidence, work demands, development, stability and user constraints.
+
+Show both the service-year entitlement assumptions and actual payment dates. Track clawback periods and calculate a departure scenario where it may affect the decision. Keep currencies separate unless there is an explicit dated exchange-rate assumption. Display uncertain equity terms as unknown and keep illustrative equity value in its own scenario. Use the documented basis for partial years and eligibility.
 
 ## Decision process
 1. Identify non-negotiable constraints.
@@ -17,7 +18,8 @@ Normalize periods only when supported. Keep currencies separate unless an explic
 Optional scoring can organize preferences but does not make weak evidence precise. Show assumptions; do not conceal a fatal constraint in an average.
 
 ## Synthetic example
-Offer A has more guaranteed cash; B offers a role with broader scope but an unverified promotion path. If near-term cash stability is essential, A may dominate unless B improves guarantees. If scope matters most, verify actual responsibilities and support before treating a promised promotion as value.
+
+The [four-year comparison](examples/offer_multiyear_negotiation.md) models Shenzhen in CNY and Hong Kong in HKD, delayed bonuses, different clawbacks and unknown equity. It shows how the recommendation changes with the candidate's work location and recurring-cash requirement.
 
 ## Output
 Decision summary → evidence-based comparison → unresolved questions → sensitivity/tradeoffs → next action.

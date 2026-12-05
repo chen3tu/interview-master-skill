@@ -1,0 +1,68 @@
+{
+  "version": "5.0.0-alpha.1",
+  "packages": [
+    {
+      "file": "interview-master-v5.0.0-alpha.1.zip",
+      "bytes": 94199,
+      "files": 60,
+      "sha256": "fc3400b937164dc2399f898ac5ae4e0b83e1f6021a3037e21f74ae36e36f76c7",
+      "unpacked_runtime_valid": true,
+      "unpacked_cli_init_valid": true,
+      "repeat_hash_matches": true
+    },
+    {
+      "file": "interview-experience-v5.0.0-alpha.1.zip",
+      "bytes": 79253,
+      "files": 48,
+      "sha256": "3335ccebdbfa06c331a2886262f79a31e8d17803adf211fb6a9006ee1814b058",
+      "unpacked_runtime_valid": true,
+      "unpacked_cli_init_valid": true,
+      "repeat_hash_matches": true
+    },
+    {
+      "file": "interview-direction-v5.0.0-alpha.1.zip",
+      "bytes": 79148,
+      "files": 48,
+      "sha256": "c297c4ad2c071ffe0fb5a7f18c8e069738d5ad5388ec7d9ff1e0eb0873dabb3f",
+      "unpacked_runtime_valid": true,
+      "unpacked_cli_init_valid": true,
+      "repeat_hash_matches": true
+    },
+    {
+      "file": "interview-preparation-v5.0.0-alpha.1.zip",
+      "bytes": 79422,
+      "files": 48,
+      "sha256": "3528ca56fc26cc96838d945d2e1ea46d037477c7daa2de4e387c6179db906df6",
+      "unpacked_runtime_valid": true,
+      "unpacked_cli_init_valid": true,
+      "repeat_hash_matches": true
+    },
+    {
+      "file": "interview-practice-v5.0.0-alpha.1.zip",
+      "bytes": 79099,
+      "files": 48,
+      "sha256": "ab7dfa6ee2fa2022ce460a84e2cc189724d1043fd2dfcc33fd667cedc224bb3a",
+      "unpacked_runtime_valid": true,
+      "unpacked_cli_init_valid": true,
+      "repeat_hash_matches": true
+    },
+    {
+      "file": "interview-review-v5.0.0-alpha.1.zip",
+      "bytes": 78920,
+      "files": 48,
+      "sha256": "c898add112dd4a3bfb407f608aef82ca5343f21441c4a436495ef69de5ab9c82",
+      "unpacked_runtime_valid": true,
+      "unpacked_cli_init_valid": true,
+      "repeat_hash_matches": true
+    },
+    {
+      "file": "interview-offer-v5.0.0-alpha.1.zip",
+      "bytes": 78730,
+      "files": 48,
+      "sha256": "b1ca5e43e9de5921dbe32b3f985db0b48628e6337b3da31b602e86c994924623",
+      "unpacked_runtime_valid": true,
+      "unpacked_cli_init_valid": true,
+      "repeat_hash_matches": true
+    }
+  ]
+}

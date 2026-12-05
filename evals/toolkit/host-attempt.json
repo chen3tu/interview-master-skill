@@ -1,0 +1,7 @@
+{
+  "exit_code": 1,
+  "timed_out": false,
+  "synthetic_only": true,
+  "host": "Codex CLI",
+  "sandbox": "read-only"
+}

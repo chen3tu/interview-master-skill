@@ -17,7 +17,9 @@ Run:
 python3 -m unittest discover -s tests -v
 python3 scripts/validate_repository.py
 ~~~
-If changing packaging, build twice and check reproducibility and package contents. If changing behavior, run realistic cases from evals/cases.json or add a demonstrated failing case. Preserve actual outputs and disclose model/tool limits. A text keyword check cannot prove the skill behaves correctly.
+If changing packaging, build twice and check reproducibility and package contents. If changing behavior, run matching cases from [the v5 host suite](evals/toolkit/iteration_cases.json) or add a case that demonstrates the failure. Record the host, exact package, and limits. Publish synthetic examples and summarized observations. Keep raw sessions and local paths out of commits. A text keyword check cannot prove the skill behaves correctly.
+
+For version changes, see [the release guide](RELEASING.md). Update the Chinese and English entry pages together when changing installation, feature coverage, or validation status.
 
 ## Licensing and review
 Write original material or document compatible provenance. A publicly visible repository is not automatically permissively licensed. Do not import restricted third-party questions, diagrams or personal data.
