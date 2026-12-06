@@ -12,8 +12,8 @@ from .claims import fact_locations, is_historical, validate_claim_audit
 
 KINDS = {k: k + 's' for k in ('source', 'project', 'fact', 'capability', 'target', 'artifact', 'observation')}
 KINDS['capability'] = 'capabilities'
-STAGES = ('inventory', 'direction', 'target', 'preparation', 'practice', 'review', 'offer')
-GOALS = {'inventory', 'explore', 'prepare', 'mock', 'review', 'offer'}
+STAGES = ('inventory', 'direction', 'target', 'resume', 'preparation', 'practice', 'review', 'offer')
+GOALS = {'inventory', 'explore', 'resume', 'prepare', 'mock', 'review', 'offer'}
 STAGE_STATES = {'pending', 'in_progress', 'waiting_for_user', 'completed', 'skipped'}
 FACT_STATES = {'confirmed', 'resume_claim', 'inference', 'hypothetical', 'unknown', 'conflict'}
 MAX_STATE_BYTES = 32 * 1024 * 1024
@@ -30,7 +30,7 @@ def _now():
 def new_state(goal='prepare', target=None, mode='workflow'):
     if goal not in GOALS or mode not in {'standalone', 'workflow'}:
         raise ValueError('Unsupported goal or mode')
-    first = {'inventory': 'inventory', 'explore': 'direction' if mode == 'standalone' else 'inventory', 'mock': 'practice', 'review': 'review', 'offer': 'offer'}.get(goal, 'preparation' if target or mode == 'standalone' else 'inventory')
+    first = {'inventory': 'inventory', 'explore': 'direction' if mode == 'standalone' else 'inventory', 'resume': 'resume', 'mock': 'practice', 'review': 'review', 'offer': 'offer'}.get(goal, 'preparation' if target or mode == 'standalone' else 'inventory')
     state = {'schema_version': 1, 'created_at': _now(), 'updated_at': _now(), 'events': []}
     state.update({v: {} for v in KINDS.values()})
     state['workflow'] = {'goal': goal, 'target': target, 'mode': mode, 'current_stage': first, 'stages': {s: {'status': 'pending', 'reason': ''} for s in STAGES}}
@@ -73,6 +73,8 @@ def validate_state(state):
         errors.append('stages must be an object')
     else:
         for stage in STAGES:
+            if stage == 'resume' and stage not in stages and workflow.get('current_stage') != stage:
+                continue
             r = stages.get(stage)
             if not isinstance(r, dict) or not _choice(r.get('status'), STAGE_STATES):
                 errors.append(f'Invalid stage status: {stage}')
@@ -159,6 +161,10 @@ def validate_state(state):
                 if fact.get('status') == 'resume_claim' and fid not in artifact.get('attributed_fact_ids', []):
                     errors.append(f'{ident}: resume_claim {fid} must be attributed')
         errors.extend(f'{ident}: {error}' for error in validate_claim_audit(state, artifact, final=final_history))
+    if not errors and 'resume_workspace' in state:
+        from .resumes import validate_resume_records
+
+        errors.extend(validate_resume_records(state))
     return errors
 
 
@@ -249,7 +255,7 @@ def set_stage(state, stage, status, reason='', *, pending_question=None):
     candidate['workflow']['current_stage'] = stage
     progress = {'status': status, 'reason': reason}
     if pending_question is None and status in {'in_progress', 'waiting_for_user'}:
-        pending_question = candidate['workflow']['stages'][stage].get('pending_question')
+        pending_question = candidate['workflow']['stages'].get(stage, {}).get('pending_question')
     if pending_question is not None:
         progress['pending_question'] = pending_question
     candidate['workflow']['stages'][stage] = progress
@@ -268,18 +274,34 @@ def next_action(state):
         if w['mode'] == 'standalone' or current == 'offer':
             done = True
         else:
-            candidates = [s for s in STAGES[STAGES.index(current) + 1:] if not (w.get('target') and s in {'direction', 'target'})]
+            candidates = [
+                s for s in STAGES[STAGES.index(current) + 1:]
+                if s != 'resume' and not (w.get('target') and s in {'direction', 'target'})
+            ]
             current = next((s for s in candidates if w['stages'][s]['status'] not in {'completed', 'skipped'}), current)
             status = w['stages'][current]['status']
-    instructions = {'inventory': 'Read selected materials; separate project facts, personal contributions and unknowns.', 'direction': 'Use capability evidence to propose testable directions; verify market assumptions separately.', 'target': 'Check the chosen role, level and consequential unknowns.', 'preparation': 'Deliver a useful role-specific V0 and preserve submitted resume facts.', 'practice': 'Ask one relevant question and wait; do not generate a candidate response.', 'review': 'Use actual responses or attributed recollections; prescribe the next exercise.', 'offer': 'Compare guarantees, variables and user priorities; prepare negotiation without sending.'}
+    instructions = {'inventory': 'Read selected materials; separate project facts, personal contributions and unknowns.', 'direction': 'Use capability evidence to propose testable directions; verify market assumptions separately.', 'target': 'Check the chosen role, level and consequential unknowns.', 'resume': 'Edit or assemble the requested resume and preserve the chosen version.', 'preparation': 'Deliver a useful role-specific V0 and preserve submitted resume facts.', 'practice': 'Ask one relevant question and wait; do not generate a candidate response.', 'review': 'Use actual responses or attributed recollections; prescribe the next exercise.', 'offer': 'Compare guarantees, variables and user priorities; prepare negotiation without sending.'}
     return {'stage': current, 'status': status, 'done': done, 'needs_user': not done and (status == 'waiting_for_user' or current == 'practice' or (current == 'target' and not w.get('target'))), 'instruction': 'Requested task completed; offer a handoff without starting it.' if done else instructions[current]}
 
 
-def handoff_summary(state):
+def handoff_summary(state, workspace=None):
     """Project the saved state for read-only resumption and source reconciliation."""
+    from .resumes import resume_summary
+    from .retests import practice_handoff
+
     action = next_action(state)
     workflow = state['workflow']
     stage = workflow['stages'][action['stage']]
+    scoped_practice = practice_handoff(state)
+    pending_question = stage.get('pending_question')
+    if scoped_practice['pending_retests']:
+        pending_question = scoped_practice['pending_question']
+        action = {
+            'stage': 'practice', 'status': 'waiting_for_user', 'done': False, 'needs_user': True,
+            'instruction': ('Resume the scoped prompt and wait for the candidate answer.' if pending_question
+                            else 'Select the requested interview round before presenting a pending prompt.'),
+        }
+    resume = resume_summary(state, workspace, workflow.get('target')) if workflow.get('target') else None
     review = []
     for fact in state['facts'].values():
         if not fact.get('needs_review') and fact['status'] not in {'unknown', 'conflict'}:
@@ -312,7 +334,9 @@ def handoff_summary(state):
         'schema_version': state['schema_version'],
         'target': workflow.get('target'),
         'next_action': action,
-        'pending_question': stage.get('pending_question'),
+        'pending_question': pending_question,
+        'pending_retests': scoped_practice['pending_retests'],
+        'resume': resume,
         'review_facts': review,
         'affected_artifacts': affected,
     }

@@ -1,6 +1,6 @@
 ---
 name: interview-master
-description: "Use when a candidate needs work-material inventory, project highlights, capability or career-direction exploration, target-role preparation, resume or project expression, mock practice, interview debrief, salary negotiation, offer comparison or an end-to-end interview workflow (资料整理、能力盘点、求职方向、面试准备、模拟面试、复盘、谈薪)."
+description: "Use when a candidate needs work-material inventory, project highlights, capability or career-direction exploration, target-role preparation, résumé writing, project expression, mock practice, interview debrief, salary negotiation, offer comparison or an end-to-end interview workflow (资料整理、能力盘点、求职方向、简历修改、面试准备、模拟面试、复盘、谈薪)."
 ---
 
 # Interview Toolkit — Interview Master
@@ -13,6 +13,7 @@ Keep this compatible interview-master entrypoint. Select one task when requested
 |---|---|
 | Work-document/project/capability inventory, with or without a target | [Experience](skills/interview-experience/SKILL.md) |
 | Explore directions or assess a transition | [Direction](skills/interview-direction/SKILL.md) |
+| Résumé diagnosis, drafting, local edits, section assembly or editable Word | [Resume](skills/interview-resume/SKILL.md) |
 | Complete target-role preparation | [Preparation](skills/interview-preparation/SKILL.md) |
 | Specialist drill or adaptive mock | [Practice](skills/interview-practice/SKILL.md) |
 | Actual interview debrief and next round | [Review](skills/interview-review/SKILL.md) |
@@ -29,6 +30,7 @@ Use this same skill folder in agents that support `SKILL.md` and relative refere
 ## Start with the requested outcome
 
 Use materials and preferences already supplied. Do not repeat an intake questionnaire.
+- A request to write, revise or format the résumé: use Resume directly; a target JD is optional for a general draft.
 - JD + résumé + request for preparation: produce a useful complete-preparation V0 in this response, then batch the few facts that would materially improve it.
 - An imminent interview: prioritize the important gaps and usable answers.
 - A request to learn: coach; demonstrate first when requested.
@@ -61,7 +63,7 @@ A proposed or reviewed A/B experiment requires the complete [experiment design](
 |---|---|
 | Role/JD fit | [JD template](references/job_analysis_template.md), [JD-to-question method](references/jd_question_design.md) |
 | Company or interview research | [Research](references/company_research_guide.md) |
-| Résumé improvement | [Résumé checklist](references/resume_analysis_checklist.md) |
+| Résumé edit or formatting | [Résumé workflow](references/resume_workflow.md), [Word export](references/resume_layout.md) |
 | Personal stories, introduction, interview day | [Advanced preparation](references/interview_advanced_guide.md), [behavioral questions](references/behavioral_question_bank.md) |
 | Professional or case practice | [Roles](references/role_catalog.md), [case practice](references/case_study_guide.md) |
 | Mock interview | [Simulation](references/mock_and_pressure.md), [evaluation](references/interview_evaluation_criteria.md) |

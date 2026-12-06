@@ -6,7 +6,7 @@ import unittest
 from decimal import Decimal
 from pathlib import Path
 
-from tools.toolkit.retests import apply_retest, guard_practice_stage, list_retests
+from tools.toolkit.retests import apply_retest, guard_practice_stage, list_retests, practice_handoff
 from tools.toolkit.state import handoff_summary, load_state, new_state, save_state, set_stage, upsert_record
 
 
@@ -47,6 +47,44 @@ class IndependentRetestTests(unittest.TestCase):
             'quality': 'developing',
             'feedback': '分母和时间已一致，护栏阈值仍待练习。',
         }
+
+    def test_each_target_and_round_keeps_its_own_pending_retest(self):
+        for target, role in (('T1', '增长产品'), ('T2', '产品运营')):
+            upsert_record(self.state, 'target', {'id': target, 'role': role, 'active': True})
+        for target, prompt in (('T1', '增长原问题？'), ('T2', '运营原问题？')):
+            apply_retest(self.state, {**self.queue, 'id': f'exercise-{target}',
+                                     'target_id': target, 'round_id': 'round-1',
+                                     'prompt': prompt})
+            apply_retest(self.state, {'action': 'start', 'id': f'exercise-{target}'})
+        with self.assertRaisesRegex(ValueError, 'resume artifact for this target'):
+            apply_retest(self.state, {**self.queue, 'id': 'unknown-resume',
+                                     'target_id': 'T1', 'resume_version_id': 'V1'})
+        self.assertEqual(practice_handoff(self.state)['pending_question'], '运营原问题？')
+        with tempfile.TemporaryDirectory() as directory:
+            filename = Path(directory) / 'toolkit-state.json'
+            save_state(filename, self.state)
+            resumed = load_state(filename)
+        upsert_record(resumed, 'target', {'id': 'T1', 'active': True})
+        result = practice_handoff(resumed)
+        self.assertEqual(result['pending_question'], '增长原问题？')
+        self.assertEqual(result['pending_retests'][0]['round_id'], 'round-1')
+        apply_retest(resumed, {**self.answer, 'id': 'exercise-T1'})
+        self.assertEqual(resumed['observations'][self.answer['observation_id']]['target_id'], 'T1')
+        upsert_record(resumed, 'target', {'id': 'T2', 'active': True})
+        self.assertEqual(practice_handoff(resumed)['pending_question'], '运营原问题？')
+
+    def test_scoped_exercises_do_not_overwrite_a_legacy_pending_question(self):
+        upsert_record(self.state, 'target', {'id': 'T1', 'role': '增长产品', 'active': True})
+        set_stage(self.state, 'practice', 'waiting_for_user', pending_question=self.original_prompt)
+        for round_id in ('first', 'second'):
+            apply_retest(self.state, {**self.queue, 'id': round_id, 'target_id': 'T1', 'round_id': round_id})
+            apply_retest(self.state, {'action': 'start', 'id': round_id})
+        projection = practice_handoff(self.state)
+        self.assertIsNone(projection['pending_question'])
+        self.assertEqual([item['round_id'] for item in projection['pending_retests']], ['first', 'second'])
+        self.assertEqual(self.state['workflow']['stages']['practice']['pending_question'], self.original_prompt)
+        apply_retest(self.state, {'action': 'withdraw', 'id': 'first', 'reason': '换轮次'})
+        self.assertEqual(practice_handoff(self.state)['pending_question'], self.queue['prompt'])
 
     def test_restart_original_question_then_independent_changed_constraint(self):
         set_stage(self.state, 'practice', 'waiting_for_user', pending_question=self.original_prompt)
