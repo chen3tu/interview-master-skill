@@ -1,6 +1,6 @@
 # Interview Toolkit v5 使用说明
 
-本指南适用于 **5.0.0**。统一入口继续叫 `interview-master`，旧的完整准备、冲刺、教练、模拟、多语言和岗位模块继续可用。
+简历工作流见 [v5.1.0-alpha.1 预发布](https://github.com/chen3tu/interview-master-skill/releases/tag/v5.1.0-alpha.1)。正式版可从 [v5.0.0](https://github.com/chen3tu/interview-master-skill/releases/tag/v5.0.0) 下载。统一入口继续叫 `interview-master`，旧的完整准备、冲刺、教练、模拟、多语言和岗位模块继续可用。
 
 ## 选择入口
 
@@ -9,14 +9,15 @@
 | interview-master | 按现有资料和目标串联流程，或直接选择任务 | 当前进度、事实、待确认项与下一步 |
 | interview-experience | 整理 Word/Excel，发现个人贡献和项目亮点 | 来源清单、项目卡、能力依据 |
 | interview-direction | 探索求职或转岗方向 | 方向假设、证据、缺口与验证任务 |
-| interview-preparation | 针对目标岗位备战，包括讲清项目 | 岗位映射、简历建议、完整回答与工作样本 |
+| interview-resume | 简历诊断、完整起草、逐段讨论、合稿与 Word 排版 | 可编辑简历、变更和证据对照、投递版本 |
+| interview-preparation | 针对目标岗位备战，包括讲清项目 | 岗位映射、完整回答与工作样本 |
 | interview-practice | 专项练习、案例或模拟面试 | 实际作答、辅助程度、追问与观察 |
 | interview-review | 面后复盘、下一轮准备 | 具体问题、证据、改进行动 |
 | interview-offer | 谈薪准备和 Offer 比较 | 薪资口径、决策比较、沟通草稿 |
 
 完整包包含这些任务入口，由根 Skill 按需读取。子目录不一定会被所有宿主自动发现；若需要单独发现和启用某个 Skill，使用对应的独立 ZIP。独立包自带引用和工具，不需要先安装完整包。通常选择完整包或所需独立包即可。
 
-需要示例请求时，可直接查看[六个 Skill 的使用场景和完整流程示例](../README.md#使用场景与提示词)。
+需要示例请求时，可直接查看[各个 Skill 的使用场景和完整流程示例](../README.md#使用场景与提示词)。
 
 ## 从资料开始，不必先有 JD
 
@@ -41,6 +42,16 @@
 ```
 
 单独安装时，把入口名称替换为 `interview-experience`、`interview-preparation` 等。用户可以只完成其中一个任务。
+
+## 简历逐段讨论、合稿和交接
+
+```text
+用 interview-resume 先讨论这份简历的项目经历。把本人贡献和结果依据分清。
+我确认一段后再继续下一段，合稿时保留已确认的措辞，并另外列待核事实。
+整稿通过后用我指定的 Word 样式另存一份可编辑的 DOCX。
+```
+
+只有工作资料也能先出通用简历。需要同时投两个岗位时，从同一份材料分别写岗位版。确认实际投递后，告诉 Toolkit 用哪版继续备面。已有可用材料时，也可以直接进入备面或模拟。参见[简历编辑与交接](../references/resume_workflow.md)和[排版与验收](../references/resume_layout.md)。
 
 ## 资料读取与隐私范围
 
@@ -87,18 +98,21 @@ python3 /path/to/interview-master/tools/interview_toolkit.py stage \
 ## 本地构建和安装
 
 ```sh
-python3 scripts/build_release.py --version 5.0.0 --output-dir dist
-python3 scripts/build_release.py --version 5.0.0 --module experience --output-dir dist
+python3 scripts/build_release.py --version 5.1.0-alpha.1 --output-dir dist
+python3 scripts/build_release.py --version 5.1.0-alpha.1 --module resume --output-dir dist
 ```
 
-模块参数可选 `experience`、`direction`、`preparation`、`practice`、`review`、`offer`。完整 ZIP 根目录是 `interview-master/`，独立包根目录是对应的 `interview-名称/`。将选定 ZIP 解压到项目 `.agents/skills/` 或按宿主导入方式安装；有同名目录时先按[迁移说明](migration-v5.md)备份。也可以从 [GitHub Releases](https://github.com/chen3tu/interview-master-skill/releases/tag/v5.0.0) 下载并校验附件。
+模块参数可选 `experience`、`direction`、`resume`、`preparation`、`practice`、`review`、`offer`。完整 ZIP 根目录是 `interview-master/`，独立包根目录是对应的 `interview-名称/`。将选定 ZIP 解压到项目 `.agents/skills/` 或按宿主导入方式安装；有同名目录时先按[迁移说明](migration-v5.md)备份。也可以从 [GitHub Releases](https://github.com/chen3tu/interview-master-skill/releases/tag/v5.0.0) 下载并校验附件。
 
 ```mermaid
 flowchart LR
   A[工作资料] --> B[项目与能力依据]
   B --> C[方向探索：按需]
   C --> D[选定目标]
-  D --> E[岗位准备与项目表达]
+  B --> R[通用或岗位简历]
+  D --> R
+  R --> E[按选定或已投简历备面]
+  D --> E
   E --> F[实际练习]
   F --> G[复盘与下一轮]
   G --> E

@@ -17,9 +17,13 @@ Generated material is not a primary source for historical confirmation. A failed
 Tools validate the declared schema and links, not whether every sentence in an external file is true or fully mapped.
 
 ## Stages
-inventory/direction/target/preparation/practice/review/offer use pending/in_progress/waiting_for_user/completed/skipped. Direct entry is allowed. Skipping needs a reason. Completed needs an actual delivered body or activity in the handoff.
+inventory/direction/target/resume/preparation/practice/review/offer use pending/in_progress/waiting_for_user/completed/skipped. Direct entry is allowed. Skipping needs a reason. Completed needs an actual delivered body or activity in the handoff.
 Record artifacts delivered and practice observed separately. A pending question survives pauses/language switches. For full orchestration use [workflow](toolkit_workflow.md); a standalone call may stop after its requested output.
 
 Stage records may include an exact `pending_question` while in progress or waiting. A completed or skipped stage clears it. The read-only handoff lists this question, review facts and their current source excerpts when an exact locator is available, and paths/IDs of stale artifacts. A current excerpt is inspection material; use it to reconcile the fact and revise only affected text. Existing state files without the optional field remain valid.
+
+A resume workspace stores drafts, text revisions, per-target preparation selections and recorded submitted snapshots. Draft generations guard edits and confirmations; a revision uses the existing historical resume artifact and exact text hash. Markdown and submitted files are distinct paths. Users can keep multiple submissions per target. Read-only handoff may identify a unique submitted version, a user selection, ambiguity or unavailability. Existing workspaces do not require a résumé stage or submission to resume preparation. See the [résumé workflow and handoff](resume_workflow.md).
+
+Scoped retests may declare a target and round plus a résumé revision reference. A target-scoped handoff exposes its pending retests separately from the legacy stage prompt. Select the round explicitly if more than one applies.
 
 Source records may declare explicit project_ids. A replacement file can retain a source ID and produce a new version without merging similarly named files from different projects. For facts with several evidence fragments, register evidence_locations containing source_id and locator pairs. See [claim audit](claim_audit.md) for the finalized historical artifact contract. Older historical artifacts without an audit load as drafts flagged for review; their saved state and document contents remain unchanged on read.

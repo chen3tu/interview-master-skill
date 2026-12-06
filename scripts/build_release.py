@@ -17,6 +17,7 @@ except ImportError:  # Direct invocation: python3 scripts/build_release.py
 
 ARCHIVE_ROOT = Path("interview-master")
 FIXED_TIMESTAMP = (2026, 4, 6, 0, 0, 0)
+MODULES = ('experience', 'direction', 'resume', 'preparation', 'practice', 'review', 'offer')
 
 
 def _payload_files(root: Path) -> list[Path]:
@@ -73,7 +74,7 @@ def build_release(root: Path, version: str, output_dir: Path, module: str | None
     archive_root = ARCHIVE_ROOT
     rewritten_entry = None
     if module is not None:
-        if module not in {'experience', 'direction', 'preparation', 'practice', 'review', 'offer'}:
+        if module not in MODULES:
             raise ValueError('Unknown toolkit module')
         entry = root / 'skills' / ('interview-' + module) / 'SKILL.md'
         if entry not in payload:
@@ -132,7 +133,7 @@ def build_release(root: Path, version: str, output_dir: Path, module: str | None
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", required=True, help="Release version without v prefix")
-    parser.add_argument('--module', choices=['experience', 'direction', 'preparation', 'practice', 'review', 'offer'], help='Build a self-contained standalone task Skill')
+    parser.add_argument('--module', choices=MODULES, help='Build a self-contained standalone task Skill')
     parser.add_argument(
         "--output-dir",
         type=Path,

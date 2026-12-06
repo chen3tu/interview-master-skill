@@ -1,5 +1,12 @@
 # Changelog
 
+## v5.1.0-alpha.1 (2026-12-06) — prerelease
+
+- Add Interview Resume to the combined workflow and as a standalone download. Diagnose or edit a résumé, assemble confirmed sections, and create role-specific drafts from shared evidence.
+- Export editable Word files with a built-in single-column layout or supported settings from a simple DOCX template.
+- Preserve submitted snapshots and use a selected résumé revision for preparation. Keep each target and round's pending retest independently resumable.
+- See the [candidate acceptance report](evals/toolkit/resume-acceptance.md) for package, Codex, and document verification.
+
 ## v5.0.0 (2026-12-05)
 
 - Publish the v5 workflow and six standalone Skills for experience, direction, preparation, practice, review, and offers.
