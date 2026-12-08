@@ -2,7 +2,7 @@
 
 Find evidence-backed highlights in your work, tell a clear project story, and rehearse with your own answers. Use `interview-master` to connect the workflow or install a standalone skill for one task. The v5.1.0-alpha.1 prerelease adds résumé diagnosis, section-by-section editing, and editable Word export.
 
-[简体中文](README.md) · [Download v5](https://github.com/chen3tu/interview-master-skill/releases/tag/v5.0.0) · [Résumé prerelease](https://github.com/chen3tu/interview-master-skill/releases/tag/v5.1.0-alpha.1) · [Use cases and prompts](#use-cases-and-prompts) · [Toolkit guide](docs/toolkit-usage.md) · [v4 downloads](https://github.com/chen3tu/interview-master-skill/releases/tag/v4.0.0-rc.2)
+[简体中文](README.md) · [Try online](https://socialistic.ai/en/skill/interview-master-skill-6f4937?utm_source=github&utm_medium=readme&utm_campaign=20261204-niche-ai-sim-tools&utm_content=hyperlink) · [Download v5](https://github.com/chen3tu/interview-master-skill/releases/tag/v5.0.0) · [Résumé prerelease](https://github.com/chen3tu/interview-master-skill/releases/tag/v5.1.0-alpha.1) · [Use cases and prompts](#use-cases-and-prompts) · [Toolkit guide](docs/toolkit-usage.md) · [v4 downloads](https://github.com/chen3tu/interview-master-skill/releases/tag/v4.0.0-rc.2)
 
 ## Quick start
 

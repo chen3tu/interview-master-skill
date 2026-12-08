@@ -2,7 +2,7 @@
 
 从工作资料里找到有证据的项目亮点，把经历讲清楚，再用真实作答练习面试。可以用 `interview-master` 串起整个流程，也可以单独使用各个 Skill。简历诊断、逐段合稿和可编辑 Word 输出可通过 v5.1.0-alpha.1 预发布使用。
 
-[English](README.en.md) · [下载 v5 正式版](https://github.com/chen3tu/interview-master-skill/releases/tag/v5.0.0) · [下载简历功能预发布](https://github.com/chen3tu/interview-master-skill/releases/tag/v5.1.0-alpha.1) · [使用场景与提示词](#使用场景与提示词) · [使用指南](docs/toolkit-usage.md) · [v4 下载](https://github.com/chen3tu/interview-master-skill/releases/tag/v4.0.0-rc.2)
+[English](README.en.md) · [在线试用](https://socialistic.ai/zh/skill/interview-master-skill-6f4937?utm_source=github&utm_medium=readme&utm_campaign=20261204-niche-ai-sim-tools&utm_content=hyperlink) · [下载 v5 正式版](https://github.com/chen3tu/interview-master-skill/releases/tag/v5.0.0) · [下载简历功能预发布](https://github.com/chen3tu/interview-master-skill/releases/tag/v5.1.0-alpha.1) · [使用场景与提示词](#使用场景与提示词) · [使用指南](docs/toolkit-usage.md) · [v4 下载](https://github.com/chen3tu/interview-master-skill/releases/tag/v4.0.0-rc.2)
 
 ## 快速开始
 
